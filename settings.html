@@ -1,0 +1,72 @@
+<div id="private-floating-chat-window-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b data-i18n="Muffin Private Floating Chat Window">[Muffin] Private Floating Chat Window</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <!-- Enable/Disable Extension -->
+            <div class="setting_item">
+                <div class="setting_name" data-i18n="Private Chat Enable Extension">Enable Extension</div>
+                <div class="setting_value">
+                    <label class="checkbox_label" for="private-chat-enabled">
+                        <input id="private-chat-enabled" type="checkbox" />
+                        <span data-i18n="Enable Private Chat Extension">Enable Private Chat Extension</span>
+                    </label>
+                    <small class="description" data-i18n="Enable or disable the private floating chat window functionality">Enable or disable the private floating chat window functionality</small>
+                </div>
+            </div>
+
+            <h4 data-i18n="Triggers">Triggers</h4>
+            <div class="setting_item">
+                <div class="setting_name" data-i18n="Regex Trigger">Regex Trigger</div>
+                <div class="setting_value">
+                    <input id="private-chat-regex" class="text_pole" data-setting="regex_trigger" placeholder="e.g., \[private_chat:(\w+)\]" />
+                    <small class="description" data-i18n="A regular expression to trigger the private chat. The first capture group should be the character's name.">A regular expression to trigger the private chat. The first capture group should be the character's name.</small>
+                </div>
+            </div>
+            <div class="setting_item">
+                <div class="setting_name" data-i18n="Private Chat Slash Command">Slash Command</div>
+                <div class="setting_value">
+                    <small class="description" data-i18n="The slash command: '/private_chat name=character' or '/pc name' is always available.">The slash command: '/private_chat name=character' or '/pc name' is always available.</small>
+                </div>
+            </div>
+            <div class="setting_item">
+                <div class="setting_name" data-i18n="Available Characters">Available Characters</div>
+                <div class="setting_value">
+                    <input id="private-chat-available-chars" class="text_pole" data-setting="available_characters" placeholder="e.g., Alice,Bob,Charlie" />
+                    <small class="description" data-i18n="Comma-separated list of character names available for private chat autocomplete. Leave empty to allow all characters.">Comma-separated list of character names available for private chat autocomplete. Leave empty to allow all characters.</small>
+                </div>
+            </div>
+
+            <h4 data-i18n="Behavior">Behavior</h4>
+            <div class="setting_item">
+                <div class="setting_name" data-i18n="Response Delay">Response Delay (ms)</div>
+                <div class="setting_value">
+                    <input id="private-chat-response-delay" class="text_pole" type="number" data-setting="response_delay" placeholder="1500" min="0" max="10000" />
+                    <small class="description" data-i18n="Delay in milliseconds before the character starts responding after user message">Delay in milliseconds before the character starts responding after user message</small>
+                </div>
+            </div>
+
+            <h4 data-i18n="Summarization">Summarization</h4>
+            <div class="setting_item">
+                <div class="setting_name" data-i18n="Private Chat Summary Prompt">Summary Prompt</div>
+                <div class="setting_value">
+                    <textarea id="private-chat-summary-prompt" class="text_pole" data-setting="summary_prompt" rows="4" placeholder="只以{{username}}的第一人称视角口吻，来提炼这段与{{charname}}对话中最有价值的情报或信息,口语化，不要格式化， 不要输出其它内容:
+                    ---
+                    {{chat_log}}
+                    ---
+                    {{username}} :"></textarea>
+                    <small class="description" data-i18n="The prompt used to generate the chat summary. Use {{chat_log}} as a placeholder for the conversation. use {{username}} as a placeholder for the user's name. use {{charname}} as a placeholder for the character's name.">The prompt used to generate the chat summary. Use {{chat_log}} as a placeholder for the conversation. use {{username}} as a placeholder for the user's name. use {{charname}} as a placeholder for the character's name.</small>
+                </div>
+            </div>
+            <div class="setting_item">
+                <div class="setting_name" data-i18n="Post-Summary Command">Post-Summary Command</div>
+                <div class="setting_value">
+                    <textarea id="private-chat-post-summary-command" class="text_pole" data-setting="post_summary_command" rows="6" placeholder="/setvar key=summary {{summary}} || /getchatbook  | /setvar key=bookname | /findentry file={{getvar::bookname}} field=comment Npc-intels | /setvar key=uid  | /getentryfield file={{getvar::bookname}} uid={{getvar::uid}} field=content | /setvar key=oldcontent | /setentryfield file={{getvar::bookname}} uid={{getvar::uid}} field=content {{getvar::oldcontent}}[\{\{date}}-\{\{time}} - 来自{{charname}}的情报]: {{getvar::summary}}\{\{newline}}" ></textarea>
+                    <small class="description" data-i18n="Optional STScript to execute after summary generation. Placeholders: {{summary}} (summary content), {{charname}} (NPC name), \{\{char\}\} (main character name), {{username}} (user name). Example updates main character's INTELS entry with NPC conversation summary.">Optional STScript to execute after summary generation. Placeholders: {{summary}} (summary content), {{charname}} (NPC name), \{\{char\}\} (main character name), {{username}} (user name). Example updates main character's INTELS entry with NPC conversation summary.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
